@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão que Integra, Ouve e Realiza - Prof. Fernando Pedroni</title>
+    <style>
+        /* Reset básico e fontes */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: black; /* MUDANÇA AQUI: Cor principal do texto para preto */
+            background: #f8f9fa; 
+        }
+        a { text-decoration: none; color: inherit; } /* Links herdam a cor por padrão */
+
+        /* Header / Hero */
+        header {
+            background: #668170;
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+            animation: fadeIn 2s ease-in;
+        }
+        header h1 { font-size: 3.5rem; margin-bottom: 20px; }
+        header p { font-size: 1.5rem; }
+
+        /* Navegação */
+        nav {
+            background: #f7ecd2;
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav ul {
+            list-style: none;
+        }
+        nav ul li a {
+            display: block;
+            padding: 15px 20px;
+            color: #668170; 
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        nav ul li a:hover { 
+            background: rgba(102, 129, 112, 0.1); 
+        }
+
+        /* Menu desktop */
+        @media (min-width: 769px) {
+            nav ul {
+                display: flex;
+                justify-content: center;
+            }
+        }
+
+        /* Menu mobile - Hamburger */
+        .menu-toggle {
+            display: none;
+            color: #668170;
+            font-size: 1.8rem;
+            padding: 15px;
+            cursor: pointer;
+            text-align: right;
+            background: #f7ecd2;
+        }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            nav ul {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #f7ecd2;
+            }
+            nav ul.active { display: flex; }
+            nav ul li a { 
+                font-size: 1.4rem; 
+                padding: 20px; 
+                text-align: center; 
+                border-bottom: 1px solid rgba(102, 129, 112, 0.2);
+            }
+        }
+
+        /* Seções */
+        section {
+            padding: 60px 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+        section.visible { opacity: 1; transform: translateY(0); }
+        section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #004d40; /* Cor do título mantida (verde) */
+            position: relative;
+        }
+        section h2::after {
+            content: ''; display: block; width: 80px; height: 4px;
+            background: #004d40; margin: 15px auto;
+        }
+        section h3 {
+            font-size: 1.8rem;
+            color: #004d40; /* Cor do subtítulo mantida (verde) */
+            margin: 30px 0 15px;
+        }
+
+        /* Galeria Carousel */
+        .carousel {
+            position: relative;
+            max-width: 100%;
+            margin: 40px auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .slides {
+            display: flex;
+            transition: transform 0.8s ease-in-out;
+        }
+        .slide {
+            min-width: 100%;
+        }
+        .slide img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            padding: 15px;
+            font-size: 2rem;
+            user-select: none;
+            transition: background 0.3s;
+        }
+        .prev:hover, .next:hover { background: rgba(0,0,0,0.8); }
+        .prev { left: 10px; }
+        .next { right: 10px; }
+
+        /* Listas e textos */
+        ul { padding-left: 30px; }
+        ul li { margin: 10px 0; } /* Agora ficarão pretos por herança do body */
+
+        /* Footer */
+        footer {
+            background: #004d40;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        /* Animações */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Responsivo */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            header { padding: 80px 20px; }
+            .slide img { height: 300px; }
+        }
+
+        /* Estilo novo para a seção de contato com foto */
+        #contato .prof-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        #contato .prof-foto {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid #004d40;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.4s;
+        }
+        #contato .prof-foto:hover {
+            transform: scale(1.05);
+        }
+        #contato .prof-info {
+            max-width: 600px;
+            text-align: center;
+        }
+        #contato .prof-info p {
+            font-size: 1.2rem;
+            margin: 15px 0; /* Agora ficará preto por herança do body */
+        }
+        #contato .prof-info strong {
+            font-size: 1.8rem;
+            color: #004d40; /* Cor mantida (verde) */
+        }
+        
+        /* MUDANÇA AQUI: Estilo específico para links no contato */
+        #contato a {
+            color: #004d40;
+            font-weight: bold;
+        }
+        #contato a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            #contato .prof-foto {
+                width: 220px;
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="inicio">
+        <h1>Gestão que Integra, Ouve e Realiza</h1>
+        <p>Proposta de Gestão do Instituto de Ciências Biológicas e da Saúde (ICBS) – UFMT 2025–2029</p>
+        <p><strong>Prof. Fernando Pedroni</strong></p>
+    </header>
+
+    <nav>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <ul id="menu">
+            <li><a href="#inicio" onclick="toggleMenu()">Início</a></li>
+            <li><a href="#comunidade" onclick="toggleMenu()">À Comunidade</a></li>
+            <li><a href="#trajetoria" onclick="toggleMenu()">Trajetória</a></li>
+            <li><a href="#principios" onclick="toggleMenu()">Princípios</a></li>
+            <li><a href="#eixos" onclick="toggleMenu()">Eixos Estratégicos</a></li>
+            <li><a href="#galeria" onclick="toggleMenu()">Galeria</a></li>
+            <li><a href="#contato" onclick="toggleMenu()">Contato</a></li>
+        </ul>
+    </nav>
+
+    <section id="comunidade">
+        <h2>À Comunidade do ICBS</h2>
+        <p>Prezados(as) colegas docentes, técnicos e estudantes,</p>
+        <p>Apresento com entusiasmo minha proposta de gestão para o ICBS no período de 2025 a 2029, construída a partir de 27 anos de experiência em docência, pesquisa, extensão e gestão universitária e das conversas com professores, técnicos e estudantes.</p>
+        <p>Minha trajetória na UFMT foi moldada pelo trabalho dedicado, em parcerias e pelo compromisso com a universidade pública e de qualidade.</p>
+        <p>Acredito em uma gestão que integra pessoas, ouve ideias e realiza ações concretas, sempre com transparência, corresponsabilidade e respeito à diversidade.</p>
+        <p>Nos próximos quatro anos, quero fortalecer o ICBS como uma unidade acadêmica viva, inovadora, que busca ativamente a solução de problemas, onde todos possam contribuir e se orgulhar de pertencer.</p>
+    </section>
+
+    <section id="trajetoria">
+        <h2>Trajetória Profissional e Experiência Acadêmica</h2>
+        <ul>
+            <li>Formado técnico em Bioquímica que levou a ser Operador de Refinaria na Petrobrás e estudante trabalhador durante toda graduação.</li>
+            <li>Bacharel e Licenciado em Ciências Biológicas pela Unicamp.</li>
+            <li>Mestre e doutor em Biologia Vegetal – Ecologia (Unicamp).</li>
+            <li>Experiência docente na UFU (1998–2003) e UFMT (desde 2003), com atuação em cursos de graduação e pós-graduação orientando a formação de dezenas de estudantes.</li>
+            <li>Coordenação de curso, chefia de departamento, presidência do NDE e representação do ICBS no CONSEPE por mais de oito anos.</li>
+            <li>Participação ativa em colegiados de graduação e pós-graduação, comissões de avaliação e projetos de pesquisa e extensão.</li>
+            <li>Coordenação do Núcleo Regional do Araguaia da Rede CONCERRADO de Pesquisa – MCTI.</li>
+            <li>Captação de recursos em parceria com professores do ICBS para infraestrutura do ICBS: Laboratórios de Pesquisa em Ecologia, Herbário, veículos e equipamentos.</li>
+            <li>Líder do projeto de Extensão Biologia no Parque, que integra professores e estudantes de diversas áreas.</li>
+            <li>Autor de artigos, livros e projetos reconhecidos nacionalmente.</li>
+            <li>Título de Cidadão Mato-Grossense pela Assembleia Legislativa.</li>
+        </ul>
+    </section>
+
+    <section id="principios">
+        <h2>Princípios da Gestão</h2>
+        <ul>
+            <li>Transparência em todas as decisões e uso de recursos.</li>
+            <li>Diálogo permanente com docentes, técnicos e estudantes.</li>
+            <li>Valorização das pessoas e das boas ideias, com foco no coletivo.</li>
+            <li>Corresponsabilidade e compromisso ético em cada ação.</li>
+            <li>Efetividade nas políticas e resultados concretos para o ICBS.</li>
+            <li>Sustentabilidade e inovação como pilares institucionais.</li>
+        </ul>
+    </section>
+
+    <section id="eixos">
+        <h2>Eixos Estratégicos e Compromissos</h2>
+        
+        <h3>Eixo 1 – Gestão Participativa e Transparente</h3>
+        <ul>
+            <li>Estabelecer canal permanente de comunicação com a comunidade (site e redes sociais – Linha direta com a Direção à exemplo do Linha direta com a Coordenação implantado na Biologia).</li>
+            <li>Garantir publicidade e clareza em todas as decisões sobre encargos, vagas e recursos.</li>
+            <li>Construir Plano Estratégico do ICBS de forma coletiva, definindo metas e indicadores.</li>
+            <li>Adotar rotinas de prestação de contas periódicas à comunidade.</li>
+            <li>Promover rodas de diálogo e consultas públicas antes de decisões institucionais importantes.</li>
+        </ul>
+
+        <h3>Eixo 2 – Ensino, Pesquisa e Extensão Integrados</h3>
+        <ul>
+            <li>Integrar graduações, pós-graduações e projetos de extensão e pesquisa em torno de metas comuns.</li>
+            <li>Estimular propostas multidisciplinares e interprofissionais, especialmente em ações de extensão que envolvam a comunidade e possam atrair mais estudantes.</li>
+            <li>Ampliar o alcance de projetos como Biologia no Parque e MUHNA, aproximando o ICBS das escolas para atrair mais estudantes para os cursos.</li>
+            <li>Reduzir evasão e retenção, fortalecendo a permanência e conclusão dos estudantes (produzir tabelas de equivalências de disciplinas e ajustes na periodização nas grades curriculares).</li>
+            <li>Acompanhar egressos para aprimorar a formação e aumentar a empregabilidade.</li>
+        </ul>
+
+        <h3>Eixo 3 – Valorização das Pessoas</h3>
+        <ul>
+            <li>Implementar política interna justa de distribuição de encargos, respeitando as resoluções da UFMT.</li>
+            <li>Ampliar o diálogo entre professores, coordenações e NDEs para garantir equilíbrio entre ensino, pesquisa e extensão especialmente durante as semanas de planejamento semestrais.</li>
+            <li>Criar programas de apoio à saúde mental e bem-estar de docentes, técnicos e discentes.</li>
+            <li>Incentivar o desenvolvimento profissional e a formação continuada de técnicos e professores.</li>
+            <li>Reconhecer e divulgar publicamente boas práticas e projetos inovadores de membros do ICBS.</li>
+            <li>Discutir e viabilizar a implantação do PGD (Programa de Gestão de Desempenho) no ICBS.</li>
+        </ul>
+
+        <h3>Eixo 4 – Infraestrutura e Sustentabilidade</h3>
+        <ul>
+            <li>Apoiar melhorias nas áreas de vivência estudantil, incluindo espaços de convivência e sala de apoio para mães com crianças.</li>
+            <li>Garantir manutenção preventiva de equipamentos e laboratórios.</li>
+            <li>Promover um Plano Verde do ICBS, com ações de gestão ambiental, destinação de resíduos, manejo de animais abandonados e uso racional de água e energia.</li>
+            <li>Discutir e propor melhorias para segurança, iluminação de estacionamentos, áreas externas e jardins do Campus.</li>
+            <li>Buscar recursos por meio de projetos para atender demandas.</li>
+        </ul>
+
+        <h3>Eixo 5 – Inovação, Inclusão e Expansão Acadêmica</h3>
+        <ul>
+            <li>Apoiar a implantação do curso de Medicina e ampliando regionalmente os campos de atuação profissional em Hospitais, UBS e Atenção Primária, Clínicas e consultórios etc (algo que também favorecerá todos os cursos de Saúde).</li>
+            <li>Estimular a proposição de bacharelado em Educação Física e Biologia, pós-graduações como mestrado profissionalizante em Saúde Única com base nas demandas regionais.</li>
+            <li>Criar programas de inovação e empreendedorismo acadêmico, aproximando o ICBS de empresas e organizações sociais.</li>
+            <li>Incentivar parcerias interinstitucionais e internacionais para pesquisa e formação.</li>
+            <li>Promover ações de diversidade, inclusão e equidade em todas as dimensões da vida acadêmica.</li>
+        </ul>
+    </section>
+
+    <section id="galeria">
+        <h2>Galeria de Fotos</h2>
+        <div class="carousel">
+            <div class="slides">
+                <div class="slide"><img src="/images/foto1.jpeg" alt="Biologia no Parque"></div>
+                <div class="slide"><img src="/images/foto2.jpeg" alt="Biologia no Parque"></div>
+                <div class="slide"><img src="/images/foto3.jpeg" alt="Biologia no Parque"></div>
+                <div class="slide"><img src="/images/foto4.jpeg" alt="Biologia no Parque"></div>
+                <div class="slide"><img src="/images/foto5.jpeg" alt="Biologia no Parque"></div>
+                <div class="slide"><img src="/images/foto6.jpeg" alt="Biologia no Parque"></div>
+                <div class="slide"><img src="/images/foto7.jpeg" alt="Biologia no Parque"></div>
+                <div class="slide"><img src="/images/foto8.jpeg" alt="Biologia no Parque"></div>
+            </div>
+            <div class="prev">&#10094;</div>
+            <div class="next">&#10095;</div>
+        </div>
+    </section>
+
+    <section id="contato">
+        <h2>ICBS: unidade que integra, acolhe e realiza</h2>
+        <p>O ICBS é mais do que um conjunto de cursos: é uma comunidade de pessoas que ensinam, pesquisam, aprendem e transformam realidades.</p>
+        <p>Nosso desafio é unir forças para que o Instituto seja referência em qualidade, compromisso social e inovação.</p>
+        <p>Com diálogo, transparência e espírito coletivo, construiremos uma gestão que integra, ouve e realiza em benefício de todos.</p>
+
+        <div class="prof-container">
+            <img src="/images/foto_perfil.jpeg" alt="Prof. Fernando Pedroni" class="prof-foto">
+            <div class="prof-info">
+                <p><strong>Prof. Fernando Pedroni</strong></p>
+                <p>Candidato à Direção do Instituto de Ciências Biológicas e da Saúde – UFMT</p>
+                <p>Entre em contato: <a href="mailto:fernando.pedroni@ufmt.br">fernando.pedroni@ufmt.br</a></p>
+                <p>WhatsApp: <a href="https://wa.me/5566999883181">Clique aqui</a></p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Proposta de Gestão ICBS - Prof. Fernando Pedroni. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Menu hamburger
+        function toggleMenu() {
+            document.getElementById('menu').classList.toggle('active');
+        }
+
+        // Fecha menu ao clicar fora
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('nav')) {
+                document.getElementById('menu').classList.remove('active');
+            }
+        });
+
+        // Animação de entrada das seções ao scroll
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        sections.forEach(sec => observer.observe(sec));
+
+        // Carousel automático
+        const slides = document.querySelector('.slides');
+        const slideCount = document.querySelectorAll('.slide').length;
+        let currentIndex = 0;
+        const intervalTime = 5000; // 5 segundos
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slideCount;
+            slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        const carouselInterval = setInterval(nextSlide, intervalTime);
+
+        // Controles manuais (reinicia o timer)
+        document.querySelector('.next').addEventListener('click', () => {
+            clearInterval(carouselInterval);
+            nextSlide();
+            setInterval(nextSlide, intervalTime);
+        });
+        document.querySelector('.prev').addEventListener('click', () => {
+            clearInterval(carouselInterval);
+            currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+            slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+            setInterval(nextSlide, intervalTime);
+        });
+    </script>
+</body>
+</html>
